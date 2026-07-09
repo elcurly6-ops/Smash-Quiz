@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smash Quiz - Respuestas</title>
+
+<style>
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#1b1b1b;
+    color:white;
+    margin:0;
+}
+
+header{
+    background:#e53935;
+    padding:20px;
+    text-align:center;
+}
+
+h1{
+    margin:0;
+}
+
+#buscador{
+    width:90%;
+    max-width:600px;
+    display:block;
+    margin:20px auto;
+    padding:15px;
+    font-size:18px;
+    border-radius:10px;
+    border:none;
+}
+
+.tarjeta{
+    background:#2b2b2b;
+    width:90%;
+    max-width:700px;
+    margin:15px auto;
+    padding:15px;
+    border-radius:12px;
+}
+
+.pregunta{
+    font-weight:bold;
+    font-size:18px;
+}
+
+.respuesta{
+    display:none;
+    margin-top:10px;
+    color:#7CFC00;
+}
+
+button{
+    margin-top:10px;
+    padding:8px 15px;
+    border:none;
+    border-radius:8px;
+    background:#2979ff;
+    color:white;
+    cursor:pointer;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>🎮 Smash Quiz</h1>
+<p>Buscador de respuestas</p>
+</header>
+
+<input id="buscador" placeholder="Escribe parte de la pregunta...">
+
+<div id="lista"></div>
+
+<script>
+
+const preguntas=[
+
+{
+pregunta:"¿En qué año llegó Colón a América?",
+respuesta:"En 1492."
+},
+
+{
+pregunta:"¿Quién fue el primer presidente de EE.UU.?",
+respuesta:"George Washington."
+},
+
+{
+pregunta:"¿Qué imperio construyó el Coliseo?",
+respuesta:"El Imperio Romano."
+},
+
+{
+pregunta:"¿En qué país ocurrió la Revolución Francesa?",
+respuesta:"Francia."
+},
+
+{
+pregunta:"¿Quién descubrió la penicilina?",
+respuesta:"Alexander Fleming."
+},
+
+{
+pregunta:"¿Qué guerra fue entre norte y sur en EE.UU.?",
+respuesta:"La Guerra de Secesión."
+},
+
+{
+pregunta:"¿Quién fue Cleopatra?",
+respuesta:"La última reina del Antiguo Egipto."
+},
+
+{
+pregunta:"¿Símbolo químico del oro?",
+respuesta:"Au."
+},
+
+{
+pregunta:"¿Planeta más cercano al Sol?",
+respuesta:"Mercurio."
+},
+
+{
+pregunta:"¿Cuántos huesos tiene el cuerpo humano adulto?",
+respuesta:"206."
+},
+
+{
+pregunta:"¿Qué gas respiramos para vivir?",
+respuesta:"Oxígeno."
+},
+
+{
+pregunta:"¿Qué órgano bombea la sangre?",
+respuesta:"El corazón."
+},
+
+{
+pregunta:"Capital de Japón",
+respuesta:"Tokio."
+},
+
+{
+pregunta:"¿Qué idioma se habla en Brasil?",
+respuesta:"Portugués."
+},
+
+{
+pregunta:"¿Qué deporte usa raqueta y pelota amarilla?",
+respuesta:"Tenis."
+},
+
+{
+pregunta:"¿Qué instrumento tiene teclas blancas y negras?",
+respuesta:"Piano."
+},
+
+{
+pregunta:"¿Qué animal dice miau?",
+respuesta:"El gato."
+},
+
+{
+pregunta:"¿Qué país tiene forma de bota?",
+respuesta:"Italia."
+},
+
+{
+pregunta:"¿Qué animal es el rey de la selva?",
+respuesta:"El león."
+}
+
+];
+
+const lista=document.getElementById("lista");
+
+function mostrar(texto=""){
+lista.innerHTML="";
+
+preguntas.filter(p=>
+p.pregunta.toLowerCase().includes(texto.toLowerCase())
+).forEach((p)=>{
+
+let div=document.createElement("div");
+div.className="tarjeta";
+
+div.innerHTML=`
+<div class="pregunta">${p.pregunta}</div>
+
+<button onclick="this.nextElementSibling.style.display=
+this.nextElementSibling.style.display=='block'?'none':'block'">
+Ver respuesta
+</button>
+
+<div class="respuesta">${p.respuesta}</div>
+`;
+
+lista.appendChild(div);
+
+});
+
+}
+
+mostrar();
+
+document.getElementById("buscador").addEventListener("input",(e)=>{
+mostrar(e.target.value);
+});
+
+</script>
+
+</body>
+</html>
